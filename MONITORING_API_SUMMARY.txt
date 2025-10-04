@@ -1,0 +1,319 @@
+MONITORING API SUMMARY FOR UI INTEGRATION
+==========================================
+
+Base URL: http://localhost:8006/api/v1
+
+1. MAIN MONITORING DASHBOARD
+============================
+Endpoint: GET /monitoring/dashboard
+Description: Get comprehensive monitoring data for the entire system
+
+Request:
+GET /api/v1/monitoring/dashboard
+Content-Type: application/json
+
+Response:
+{
+  "workers": {
+    "active_workers": 3,
+    "total_workers": 3,
+    "worker_details": [
+      {
+        "name": "celery@hostname-1",
+        "status": "online",
+        "active_tasks": 2,
+        "completed_tasks": 150,
+        "failed_tasks": 5,
+        "last_heartbeat": "2025-09-18T20:29:45Z"
+      }
+    ]
+  },
+  "tasks": {
+    "total_tasks": 200,
+    "completed_tasks": 150,
+    "failed_tasks": 5,
+    "pending_tasks": 45,
+    "success_rate": 96.8,
+    "error_rate": 3.2
+  },
+  "discovery_sessions": {
+    "total_sessions": 25,
+    "active_sessions": 1,
+    "completed_sessions": 24,
+    "failed_sessions": 0
+  },
+  "agents": {
+    "total_agents": 11,
+    "active_agents": 11,
+    "recent_discoveries": 11
+  },
+  "models": {
+    "total_models": 0,
+    "active_models": 0,
+    "recent_discoveries": 0
+  },
+  "system_health": {
+    "mongodb_status": "healthy",
+    "redis_status": "healthy",
+    "celery_status": "healthy",
+    "last_updated": "2025-09-18T20:30:00Z"
+  }
+}
+
+2. WORKER STATISTICS
+====================
+Endpoint: GET /workers/stats/summary
+Description: Get detailed worker statistics
+
+Request:
+GET /api/v1/workers/stats/summary
+Content-Type: application/json
+
+Response:
+{
+  "total_workers": 3,
+  "active_workers": 3,
+  "inactive_workers": 0,
+  "total_tasks": 200,
+  "completed_tasks": 150,
+  "failed_tasks": 5,
+  "success_rate": 96.8,
+  "average_task_duration": "45.2s",
+  "worker_details": [
+    {
+      "name": "celery@hostname-1",
+      "status": "online",
+      "active_tasks": 2,
+      "completed_tasks": 75,
+      "failed_tasks": 2,
+      "last_heartbeat": "2025-09-18T20:29:45Z"
+    }
+  ]
+}
+
+3. WORKER ACTIVITY OVER TIME
+============================
+Endpoint: GET /workers/activity
+Description: Get worker activity trends
+
+Query Parameters:
+- hours (optional): Number of hours to look back (default: 24)
+
+Request:
+GET /api/v1/workers/activity?hours=24
+Content-Type: application/json
+
+Response:
+{
+  "time_range": {
+    "start": "2025-09-18T00:00:00Z",
+    "end": "2025-09-18T20:30:00Z",
+    "hours": 24
+  },
+  "activity_data": [
+    {
+      "timestamp": "2025-09-18T15:00:00Z",
+      "active_workers": 3,
+      "completed_tasks": 25,
+      "failed_tasks": 1,
+      "success_rate": 96.0
+    },
+    {
+      "timestamp": "2025-09-18T16:00:00Z",
+      "active_workers": 3,
+      "completed_tasks": 30,
+      "failed_tasks": 2,
+      "success_rate": 93.8
+    }
+  ],
+  "summary": {
+    "peak_activity_hour": "2025-09-18T16:00:00Z",
+    "average_success_rate": 96.8,
+    "total_tasks_processed": 200
+  }
+}
+
+4. GET ALL WORKERS
+==================
+Endpoint: GET /workers/
+Description: Get list of all workers with pagination
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Number of records to return (default: 100, max: 1000)
+
+Request:
+GET /api/v1/workers/?skip=0&limit=10
+Content-Type: application/json
+
+Response:
+[
+  {
+    "worker_id": "celery@hostname-1",
+    "name": "celery@hostname-1",
+    "status": "online",
+    "active_tasks": 2,
+    "completed_tasks": 150,
+    "failed_tasks": 5,
+    "last_heartbeat": "2025-09-18T20:29:45Z",
+    "registered_at": "2025-09-18T15:00:00Z",
+    "metadata": {
+      "concurrency": 4,
+      "prefetch_multiplier": 1,
+      "max_tasks_per_child": 1000
+    }
+  }
+]
+
+5. SYSTEM HEALTH CHECK
+======================
+Endpoint: GET /health
+Description: Check system health status
+
+Request:
+GET /api/v1/health
+Content-Type: application/json
+
+Response:
+{
+  "status": "healthy",
+  "timestamp": "2025-09-18T20:30:00Z",
+  "services": {
+    "mongodb": "healthy",
+    "redis": "healthy",
+    "celery": "healthy"
+  },
+  "version": "1.0.0"
+}
+
+6. SYSTEM METRICS
+=================
+Endpoint: GET /metrics
+Description: Get system performance metrics
+
+Request:
+GET /api/v1/metrics
+Content-Type: application/json
+
+Response:
+{
+  "system_metrics": {
+    "cpu_usage": 45.2,
+    "memory_usage": 67.8,
+    "disk_usage": 23.1
+  },
+  "application_metrics": {
+    "total_agents": 11,
+    "total_models": 0,
+    "active_scans": 0,
+    "total_discovery_sessions": 25
+  },
+  "timestamp": "2025-09-18T20:30:00Z"
+}
+
+JAVASCRIPT/REACT INTEGRATION EXAMPLES
+=====================================
+
+// Fetch monitoring dashboard
+const fetchMonitoringDashboard = async () => {
+  try {
+    const response = await fetch('http://localhost:8006/api/v1/monitoring/dashboard');
+    const dashboard = await response.json();
+    return dashboard;
+  } catch (error) {
+    console.error('Error fetching monitoring dashboard:', error);
+    return null;
+  }
+};
+
+// Fetch worker statistics
+const fetchWorkerStats = async () => {
+  try {
+    const response = await fetch('http://localhost:8006/api/v1/workers/stats/summary');
+    const stats = await response.json();
+    return stats;
+  } catch (error) {
+    console.error('Error fetching worker stats:', error);
+    return null;
+  }
+};
+
+// Fetch worker activity
+const fetchWorkerActivity = async (hours = 24) => {
+  try {
+    const response = await fetch(`http://localhost:8006/api/v1/workers/activity?hours=${hours}`);
+    const activity = await response.json();
+    return activity;
+  } catch (error) {
+    console.error('Error fetching worker activity:', error);
+    return null;
+  }
+};
+
+PYTHON INTEGRATION EXAMPLES
+===========================
+
+import requests
+
+# Fetch monitoring dashboard
+def fetch_monitoring_dashboard():
+    response = requests.get('http://localhost:8006/api/v1/monitoring/dashboard')
+    return response.json()
+
+# Fetch worker statistics
+def fetch_worker_stats():
+    response = requests.get('http://localhost:8006/api/v1/workers/stats/summary')
+    return response.json()
+
+# Fetch worker activity
+def fetch_worker_activity(hours=24):
+    response = requests.get(f'http://localhost:8006/api/v1/workers/activity?hours={hours}')
+    return response.json()
+
+KEY FEATURES FOR UI
+===================
+
+1. Real-time Monitoring: Use /monitoring/dashboard for comprehensive system overview
+2. Worker Management: Use /workers/ endpoints for worker-specific data
+3. Historical Data: Use /workers/activity for trends and analytics
+4. Health Checks: Use /health and /metrics for system status
+5. Pagination: All list endpoints support skip and limit parameters
+6. Error Handling: All endpoints return consistent error responses
+
+RECOMMENDED UI IMPLEMENTATION
+=============================
+
+1. Dashboard Page: Use /monitoring/dashboard as the main data source
+2. Workers Page: Use /workers/ and /workers/stats/summary for worker management
+3. Analytics Page: Use /workers/activity for historical trends
+4. Health Status: Use /health and /metrics for system health indicators
+5. Auto-refresh: Poll /monitoring/dashboard every 30 seconds for real-time updates
+
+ERROR RESPONSES
+===============
+
+All endpoints return consistent error responses:
+
+{
+  "status": "error",
+  "message": "Error description",
+  "error_code": "ERROR_CODE",
+  "timestamp": "2025-09-18T20:30:00Z"
+}
+
+Common Error Codes:
+- 400: Bad Request - Invalid parameters
+- 404: Not Found - Resource not found
+- 422: Unprocessable Entity - Validation error
+- 500: Internal Server Error - Server error
+- 503: Service Unavailable - Service temporarily unavailable
+
+NOTES
+=====
+
+- All endpoints are publicly accessible (no authentication required)
+- CORS is enabled for all origins
+- No rate limiting currently implemented
+- All timestamps are in ISO 8601 format (UTC)
+- Response times are typically under 1 second
+- Use HTTPS in production environments

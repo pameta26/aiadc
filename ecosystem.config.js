@@ -1,0 +1,80 @@
+// Production PM2 Configuration for AADC Services
+// Use this for GCP VM deployment
+module.exports = {
+  apps: [
+    {
+      name: 'aadc-backend',
+      cwd: '/labs/home/aadc/backend',
+      script: 'start_server_prod.py',
+      args: '',
+      interpreter: 'python3',
+      env: {
+        NODE_ENV: 'production',
+        DATABASE_URL: 'mongodb://admin:password@mongodb:27017/ai_agent_discovery?authSource=admin',
+        MONGODB_DATABASE: 'ai_agent_discovery',
+        MONGODB_COLLECTION_AGENTS: 'agents',
+        MONGODB_COLLECTION_MODELS: 'models',
+        MONGODB_COLLECTION_DISCOVERY_SESSIONS: 'discovery_sessions',
+        MONGODB_COLLECTION_DETECTION_PATTERNS: 'detection_patterns',
+        MONGODB_COLLECTION_SYSTEM_CONFIG: 'system_config',
+        MONGODB_COLLECTION_AUDIT_LOG: 'audit_log',
+        MONGODB_COLLECTION_SCAN_EXECUTION_LOGS: 'scan_execution_logs',
+        MONGODB_COLLECTION_MONITORING: 'monitoring_data',
+        REDIS_URL: 'redis://:redis_password@localhost:6379/0',
+        API_PREFIX: '/api/v1',
+        LOG_LEVEL: 'INFO',
+        SCAN_INTERVAL_SECONDS: 300,
+        SECRET_KEY: 'your-secret-key-change-this-in-production',
+        JWT_SECRET: 'your-jwt-secret-change-this-in-production',
+        DEBUG: 'false',
+        ENVIRONMENT: 'production',
+        CORS_ORIGINS: 'http://localhost:3000,http://localhost:3001,http://34.42.158.73:3000',
+        ENABLE_METRICS: 'true',
+        METRICS_PORT: '9090',
+        MAX_CONCURRENT_SCANS: '5',
+        SCAN_TIMEOUT_SECONDS: '30',
+        DEFAULT_SCAN_DEPTH: 'medium',
+        AUTO_SCAN_ENABLED: 'false',
+        AUTO_SCAN_FREQUENCY: '1_hour',
+        CELERY_WORKER_POOL: 'prefork',
+        CELERY_WORKER_CONCURRENCY: '4'
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '1G',
+      error_file: '/labs/home/aadc/logs/backend-error.log',
+      out_file: '/labs/home/aadc/logs/backend-out.log',
+      log_file: '/labs/home/aadc/logs/backend-combined.log',
+      time: true,
+      restart_delay: 4000,
+      max_restarts: 10,
+      min_uptime: '10s'
+    },
+    {
+      name: 'aadc-frontend',
+      cwd: '/labs/home/aadc/frontend',
+      script: 'npm',
+      args: 'run start',
+      interpreter: 'none',
+      env: {
+        NODE_ENV: 'production',
+        REACT_APP_API_URL: 'http://34.42.158.73:8005/api/v1',
+        REACT_APP_VERSION: '1.0.0',
+        GENERATE_SOURCEMAP: 'false',
+        PORT: 3000
+      },
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      max_memory_restart: '512M',
+      error_file: '/labs/home/aadc/logs/frontend-error.log',
+      out_file: '/labs/home/aadc/logs/frontend-out.log',
+      log_file: '/labs/home/aadc/logs/frontend-combined.log',
+      time: true,
+      restart_delay: 4000,
+      max_restarts: 10,
+      min_uptime: '10s'
+    }
+  ]
+};

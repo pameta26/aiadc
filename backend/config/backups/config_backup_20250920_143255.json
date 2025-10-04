@@ -1,0 +1,1378 @@
+{
+  "http_log": {
+    "log_paths": [
+      "/var/log/nginx/access.log",
+      "/var/log/apache2/access.log",
+      "/var/log/httpd/access_log",
+      "/var/log/access.log"
+    ],
+    "max_lines_to_scan": 1000,
+    "ai_patterns": {
+      "openai": [
+        "/v1/chat/completions",
+        "/v1/completions",
+        "/v1/embeddings",
+        "/v1/images/generations",
+        "/v1/audio/transcriptions",
+        "/v1/audio/translations",
+        "/v1/fine-tunes",
+        "/v1/models"
+      ],
+      "anthropic": [
+        "/v1/messages",
+        "/v1/complete",
+        "/v1/claude"
+      ],
+      "huggingface": [
+        "/models/",
+        "/inference/",
+        "/feature-extraction/",
+        "/summarization/",
+        "/question-answering/",
+        "/text-generation/",
+        "/fill-mask/",
+        "/zero-shot-classification/",
+        "/sentiment-analysis/"
+      ],
+      "azure_openai": [
+        "/openai/deployments/",
+        "/chat/completions",
+        "/completions",
+        "/embeddings"
+      ],
+      "google_ai": [
+        "/v1beta/models/",
+        "/v1/models/",
+        "/generateContent",
+        "/embedContent"
+      ],
+      "aws_bedrock": [
+        "/model/",
+        "/invoke",
+        "/invokeModel"
+      ],
+      "cohere": [
+        "/v1/generate",
+        "/v1/embed",
+        "/v1/classify"
+      ],
+      "replicate": [
+        "/v1/predictions",
+        "/models/",
+        "/deployments/"
+      ],
+      "custom": [
+        "/predict",
+        "/inference",
+        "/model/",
+        "/ai/",
+        "/llm/",
+        "/chat/",
+        "/generate/",
+        "/embed/",
+        "/classify/",
+        "/summarize/",
+        "/translate/",
+        "/analyze/"
+      ]
+    },
+    "supported_log_formats": [
+      "nginx_combined",
+      "apache_combined",
+      "apache_common",
+      "json_log"
+    ]
+  },
+  "process": {
+    "include_system_processes": false,
+    "min_memory_mb": 10,
+    "ai_frameworks": {
+      "tensorflow": {
+        "patterns": [
+          "tensorflow",
+          "tf-",
+          "tensorboard",
+          "tflite"
+        ],
+        "type": "ml_framework",
+        "framework": "tensorflow"
+      },
+      "pytorch": {
+        "patterns": [
+          "pytorch",
+          "torch",
+          "torchserve",
+          "torchscript"
+        ],
+        "type": "ml_framework",
+        "framework": "pytorch"
+      },
+      "huggingface": {
+        "patterns": [
+          "transformers",
+          "huggingface",
+          "hf-",
+          "tokenizers"
+        ],
+        "type": "nlp_framework",
+        "framework": "huggingface"
+      },
+      "langchain": {
+        "patterns": [
+          "langchain",
+          "lc-",
+          "langgraph"
+        ],
+        "type": "agent_framework",
+        "framework": "langchain"
+      },
+      "openai": {
+        "patterns": [
+          "openai",
+          "gpt-",
+          "dall-e"
+        ],
+        "type": "api_client",
+        "framework": "openai"
+      },
+      "anthropic": {
+        "patterns": [
+          "anthropic",
+          "claude",
+          "bedrock"
+        ],
+        "type": "api_client",
+        "framework": "anthropic"
+      },
+      "gradio": {
+        "patterns": [
+          "gradio",
+          "gradio-app"
+        ],
+        "type": "ui_framework",
+        "framework": "gradio"
+      },
+      "streamlit": {
+        "patterns": [
+          "streamlit",
+          "streamlit-app"
+        ],
+        "type": "ui_framework",
+        "framework": "streamlit"
+      },
+      "fastapi": {
+        "patterns": [
+          "fastapi",
+          "uvicorn",
+          "gunicorn"
+        ],
+        "type": "web_framework",
+        "framework": "fastapi"
+      },
+      "flask": {
+        "patterns": [
+          "flask",
+          "werkzeug"
+        ],
+        "type": "web_framework",
+        "framework": "flask"
+      },
+      "jupyter": {
+        "patterns": [
+          "jupyter",
+          "ipython",
+          "notebook"
+        ],
+        "type": "development_environment",
+        "framework": "jupyter"
+      },
+      "mlflow": {
+        "patterns": [
+          "mlflow",
+          "mlflow-tracking"
+        ],
+        "type": "ml_platform",
+        "framework": "mlflow"
+      },
+      "celery": {
+        "patterns": [
+          "celery",
+          "celeryd",
+          "celerybeat"
+        ],
+        "type": "task_queue",
+        "framework": "celery"
+      },
+      "triton": {
+        "patterns": [
+          "triton",
+          "tritonserver"
+        ],
+        "type": "model_serving",
+        "framework": "triton"
+      },
+      "ray": {
+        "patterns": [
+          "ray",
+          "ray-serve"
+        ],
+        "type": "distributed_framework",
+        "framework": "ray"
+      },
+      "dask": {
+        "patterns": [
+          "dask",
+          "dask-worker"
+        ],
+        "type": "distributed_framework",
+        "framework": "dask"
+      },
+      "airflow": {
+        "patterns": [
+          "airflow",
+          "airflow-worker"
+        ],
+        "type": "workflow_engine",
+        "framework": "airflow"
+      },
+      "prefect": {
+        "patterns": [
+          "prefect",
+          "prefect-agent"
+        ],
+        "type": "workflow_engine",
+        "framework": "prefect"
+      }
+    }
+  },
+  "port": {
+    "target_hosts": [
+      "localhost",
+      "127.0.0.1"
+    ],
+    "ip_ranges": [],
+    "timeout": 2,
+    "max_concurrent": 50,
+    "ai_ports": {
+      "8501": {
+        "service": "tensorflow_serving",
+        "type": "model_serving"
+      },
+      "8500": {
+        "service": "tensorflow_serving_grpc",
+        "type": "model_serving"
+      },
+      "8081": {
+        "service": "airflow_webserver_alt",
+        "type": "workflow_engine"
+      },
+      "8082": {
+        "service": "triton_grpc",
+        "type": "model_serving"
+      },
+      "8083": {
+        "service": "triton_metrics",
+        "type": "model_serving"
+      },
+      "8000": {
+        "service": "fastapi",
+        "type": "web_framework"
+      },
+      "8001": {
+        "service": "huggingface_hub",
+        "type": "ml_service"
+      },
+      "8002": {
+        "service": "transformers_serving",
+        "type": "ml_service"
+      },
+      "8080": {
+        "service": "http_alt",
+        "type": "web"
+      },
+      "5000": {
+        "service": "flask",
+        "type": "web_framework"
+      },
+      "8084": {
+        "service": "mlflow_alt2",
+        "type": "ml_platform"
+      },
+      "7860": {
+        "service": "gradio",
+        "type": "ui_framework"
+      },
+      "7861": {
+        "service": "gradio_alt",
+        "type": "ui_framework"
+      },
+      "5001": {
+        "service": "flask_alt",
+        "type": "web_framework"
+      },
+      "3000": {
+        "service": "nodejs",
+        "type": "web_framework"
+      },
+      "3001": {
+        "service": "grafana",
+        "type": "monitoring"
+      },
+      "8502": {
+        "service": "streamlit",
+        "type": "ui_framework"
+      },
+      "8503": {
+        "service": "streamlit_alt",
+        "type": "ui_framework"
+      },
+      "8888": {
+        "service": "jupyter",
+        "type": "development"
+      },
+      "8889": {
+        "service": "jupyter_lab",
+        "type": "development"
+      },
+      "8890": {
+        "service": "jupyter_lab_alt",
+        "type": "development"
+      },
+      "8891": {
+        "service": "jupyter_lab_alt2",
+        "type": "development"
+      },
+      "8887": {
+        "service": "jupyter_alt",
+        "type": "development"
+      },
+      "9000": {
+        "service": "tensorboard",
+        "type": "monitoring"
+      },
+      "6006": {
+        "service": "tensorboard_alt",
+        "type": "monitoring"
+      },
+      "6007": {
+        "service": "tensorboard_alt2",
+        "type": "monitoring"
+      },
+      "5555": {
+        "service": "celery_flower",
+        "type": "monitoring"
+      },
+      "5556": {
+        "service": "celery_flower_alt",
+        "type": "monitoring"
+      },
+      "8085": {
+        "service": "ray_dashboard",
+        "type": "monitoring"
+      },
+      "8787": {
+        "service": "dask_dashboard",
+        "type": "monitoring"
+      },
+      "8788": {
+        "service": "dask_dashboard_alt",
+        "type": "monitoring"
+      },
+      "15672": {
+        "service": "rabbitmq",
+        "type": "message_queue"
+      },
+      "15673": {
+        "service": "rabbitmq_alt",
+        "type": "message_queue"
+      },
+      "6379": {
+        "service": "redis",
+        "type": "cache"
+      },
+      "6380": {
+        "service": "redis_alt",
+        "type": "cache"
+      },
+      "9092": {
+        "service": "kafka",
+        "type": "message_queue"
+      },
+      "9093": {
+        "service": "kafka_alt",
+        "type": "message_queue"
+      },
+      "9200": {
+        "service": "elasticsearch",
+        "type": "search"
+      },
+      "9201": {
+        "service": "elasticsearch_alt",
+        "type": "search"
+      },
+      "5601": {
+        "service": "kibana",
+        "type": "monitoring"
+      },
+      "5602": {
+        "service": "kibana_alt",
+        "type": "monitoring"
+      },
+      "9090": {
+        "service": "prometheus",
+        "type": "monitoring"
+      },
+      "9091": {
+        "service": "prometheus_alt",
+        "type": "monitoring"
+      },
+      "3002": {
+        "service": "grafana_alt",
+        "type": "monitoring"
+      },
+      "8086": {
+        "service": "influxdb",
+        "type": "database"
+      },
+      "8087": {
+        "service": "influxdb_alt",
+        "type": "database"
+      },
+      "5432": {
+        "service": "postgresql",
+        "type": "database"
+      },
+      "5433": {
+        "service": "postgresql_alt",
+        "type": "database"
+      },
+      "3306": {
+        "service": "mysql",
+        "type": "database"
+      },
+      "3307": {
+        "service": "mysql_alt",
+        "type": "database"
+      },
+      "27017": {
+        "service": "mongodb",
+        "type": "database"
+      },
+      "27018": {
+        "service": "mongodb_alt",
+        "type": "database"
+      },
+      "7687": {
+        "service": "neo4j",
+        "type": "database"
+      },
+      "7688": {
+        "service": "neo4j_alt",
+        "type": "database"
+      },
+      "2181": {
+        "service": "zookeeper",
+        "type": "coordination"
+      },
+      "2182": {
+        "service": "zookeeper_alt",
+        "type": "coordination"
+      },
+      "4200": {
+        "service": "prefect_ui",
+        "type": "workflow_engine"
+      },
+      "4201": {
+        "service": "prefect_ui_alt",
+        "type": "workflow_engine"
+      },
+      "8003": {
+        "service": "onnx_runtime",
+        "type": "ml_service"
+      },
+      "8004": {
+        "service": "torchserve",
+        "type": "ml_service"
+      },
+      "8005": {
+        "service": "bentoml",
+        "type": "ml_service"
+      },
+      "8006": {
+        "service": "cortex",
+        "type": "ml_service"
+      },
+      "8007": {
+        "service": "sagemaker_endpoint",
+        "type": "ml_service"
+      },
+      "8008": {
+        "service": "vertex_ai_endpoint",
+        "type": "ml_service"
+      },
+      "80": {
+        "service": "http",
+        "type": "web"
+      },
+      "443": {
+        "service": "https",
+        "type": "web"
+      },
+      "8443": {
+        "service": "https_alt",
+        "type": "web"
+      },
+      "50051": {
+        "service": "grpc",
+        "type": "rpc"
+      },
+      "50052": {
+        "service": "grpc_alt",
+        "type": "rpc"
+      },
+      "50053": {
+        "service": "grpc_alt2",
+        "type": "rpc"
+      }
+    },
+    "service_endpoints": [
+      "/health",
+      "/status",
+      "/ping",
+      "/ready",
+      "/live",
+      "/alive",
+      "/api/health",
+      "/api/v1/health",
+      "/api/status",
+      "/api/v1/status",
+      "/api/v1/models",
+      "/models",
+      "/v1/models",
+      "/model/status",
+      "/api/model/status",
+      "/api/v1/model/status",
+      "/api/2.0/mlflow/experiments/list",
+      "/api/2.0/mlflow/registered-models/list",
+      "/api/2.0/mlflow/model-versions/list",
+      "/v1/models",
+      "/v1/models/{model_name}",
+      "/v1/models/{model_name}/metadata",
+      "/v1/models/{model_name}/stats",
+      "/v2/health/ready",
+      "/v2/health/live",
+      "/v2/models",
+      "/v2/models/{model_name}",
+      "/v2/models/{model_name}/ready",
+      "/v2/models/{model_name}/stats",
+      "/v1/models",
+      "/v1/models/{model_name}",
+      "/v1/models/{model_name}/status",
+      "/v1/models/{model_name}/metadata",
+      "/-/healthz",
+      "/-/routes",
+      "/api/serve/deployments",
+      "/api/serve/applications",
+      "/metrics",
+      "/api/metrics",
+      "/api/v1/metrics",
+      "/prometheus/metrics",
+      "/stats",
+      "/api/stats",
+      "/docs",
+      "/swagger",
+      "/api/docs",
+      "/api/v1/docs",
+      "/openapi.json",
+      "/api/openapi.json",
+      "/",
+      "/api",
+      "/api/v1",
+      "/api/v2"
+    ]
+  },
+  "environment": {
+    "scan_system_env": true,
+    "scan_user_env": true,
+    "scan_docker_env": true,
+    "env_file_paths": [
+      ".env",
+      ".env.local",
+      ".env.production",
+      ".env.development",
+      ".env.staging"
+    ],
+    "ai_env_patterns": {
+      "openai": {
+        "patterns": [
+          "OPENAI_API_KEY",
+          "OPENAI_API_BASE",
+          "OPENAI_ORG_ID",
+          "OPENAI_PROJECT_ID",
+          "OPENAI_MODEL",
+          "OPENAI_EMBEDDING_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "openai"
+      },
+      "anthropic": {
+        "patterns": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_API_BASE",
+          "ANTHROPIC_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "anthropic"
+      },
+      "huggingface": {
+        "patterns": [
+          "HUGGINGFACE_API_TOKEN",
+          "HF_API_TOKEN",
+          "HUGGINGFACE_HUB_TOKEN",
+          "HF_TOKEN",
+          "HUGGINGFACE_MODEL_ID"
+        ],
+        "type": "nlp_framework",
+        "framework": "huggingface"
+      },
+      "azure_openai": {
+        "patterns": [
+          "AZURE_OPENAI_API_KEY",
+          "AZURE_OPENAI_ENDPOINT",
+          "AZURE_OPENAI_API_VERSION",
+          "AZURE_OPENAI_DEPLOYMENT_NAME"
+        ],
+        "type": "api_client",
+        "framework": "azure_openai"
+      },
+      "google_ai": {
+        "patterns": [
+          "GOOGLE_API_KEY",
+          "GOOGLE_APPLICATION_CREDENTIALS",
+          "GOOGLE_CLOUD_PROJECT",
+          "GOOGLE_AI_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "google_ai"
+      },
+      "aws": {
+        "patterns": [
+          "AWS_ACCESS_KEY_ID",
+          "AWS_SECRET_ACCESS_KEY",
+          "AWS_DEFAULT_REGION",
+          "AWS_SESSION_TOKEN",
+          "AWS_BEDROCK_REGION"
+        ],
+        "type": "cloud_provider",
+        "framework": "aws"
+      },
+      "tensorflow": {
+        "patterns": [
+          "TENSORFLOW_MODEL_PATH",
+          "TF_MODEL_PATH",
+          "TENSORFLOW_SERVING_HOST",
+          "TENSORFLOW_SERVING_PORT",
+          "TENSORFLOW_LOG_LEVEL"
+        ],
+        "type": "ml_framework",
+        "framework": "tensorflow"
+      },
+      "pytorch": {
+        "patterns": [
+          "PYTORCH_MODEL_PATH",
+          "TORCH_MODEL_PATH",
+          "TORCH_HOME",
+          "TORCH_CUDA_ALLOC_CONF"
+        ],
+        "type": "ml_framework",
+        "framework": "pytorch"
+      },
+      "mlflow": {
+        "patterns": [
+          "MLFLOW_TRACKING_URI",
+          "MLFLOW_EXPERIMENT_NAME",
+          "MLFLOW_RUN_ID",
+          "MLFLOW_MODEL_PATH",
+          "MLFLOW_ARTIFACT_ROOT"
+        ],
+        "type": "ml_platform",
+        "framework": "mlflow"
+      },
+      "celery": {
+        "patterns": [
+          "CELERY_BROKER_URL",
+          "CELERY_RESULT_BACKEND",
+          "CELERY_TASK_SERIALIZER",
+          "CELERY_ACCEPT_CONTENT"
+        ],
+        "type": "task_queue",
+        "framework": "celery"
+      },
+      "redis": {
+        "patterns": [
+          "REDIS_URL",
+          "REDIS_HOST",
+          "REDIS_PORT",
+          "REDIS_PASSWORD",
+          "REDIS_DB"
+        ],
+        "type": "cache",
+        "framework": "redis"
+      },
+      "elasticsearch": {
+        "patterns": [
+          "ELASTICSEARCH_URL",
+          "ELASTICSEARCH_HOST",
+          "ELASTICSEARCH_PORT",
+          "ELASTICSEARCH_USERNAME",
+          "ELASTICSEARCH_PASSWORD"
+        ],
+        "type": "search_engine",
+        "framework": "elasticsearch"
+      },
+      "cohere": {
+        "patterns": [
+          "COHERE_API_KEY",
+          "COHERE_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "cohere"
+      },
+      "replicate": {
+        "patterns": [
+          "REPLICATE_API_TOKEN",
+          "REPLICATE_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "replicate"
+      },
+      "together": {
+        "patterns": [
+          "TOGETHER_API_KEY",
+          "TOGETHER_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "together"
+      },
+      "aleph_alpha": {
+        "patterns": [
+          "ALEPH_ALPHA_API_KEY",
+          "ALEPH_ALPHA_MODEL"
+        ],
+        "type": "api_client",
+        "framework": "aleph_alpha"
+      }
+    }
+  },
+  "file_system": {
+    "scan_paths": [
+      "/opt",
+      "/usr/local",
+      "/home",
+      "/var",
+      "/tmp"
+    ],
+    "exclude_paths": [
+      "/proc",
+      "/sys",
+      "/dev",
+      "/run",
+      "/snap"
+    ],
+    "model_file_extensions": [
+      ".pkl",
+      ".pickle",
+      ".h5",
+      ".hdf5",
+      ".onnx",
+      ".pt",
+      ".pth",
+      ".pytorch",
+      ".bin",
+      ".safetensors",
+      ".tflite",
+      ".pb",
+      ".pbtxt",
+      ".model",
+      ".joblib",
+      ".npy",
+      ".npz"
+    ],
+    "config_file_patterns": [
+      "config.json",
+      "model.yaml",
+      "model.yml",
+      "requirements.txt",
+      "environment.yml",
+      "conda.yml",
+      "Dockerfile",
+      "docker-compose.yml",
+      "*.ipynb"
+    ],
+    "max_file_size_mb": 100
+  },
+  "network": {
+    "scan_ports": [
+      22,
+      80,
+      443,
+      8080,
+      8443,
+      8000,
+      8001,
+      8002,
+      8003,
+      8004,
+      8005,
+      8006,
+      8007,
+      8008,
+      5000,
+      5001,
+      5002,
+      5003,
+      3000,
+      3001,
+      3002,
+      3003,
+      7860,
+      7861,
+      7862,
+      8500,
+      8501,
+      8502,
+      8503,
+      8081,
+      8082,
+      8083,
+      8084,
+      8085,
+      8086,
+      8087,
+      8088,
+      8089,
+      8887,
+      8888,
+      8889,
+      8890,
+      8891,
+      8892,
+      6006,
+      6007,
+      6008,
+      9000,
+      9001,
+      9002,
+      5555,
+      5556,
+      5557,
+      8085,
+      8787,
+      8788,
+      8789,
+      15672,
+      15673,
+      15674,
+      6379,
+      6380,
+      6381,
+      9092,
+      9093,
+      9094,
+      9200,
+      9201,
+      9202,
+      5601,
+      5602,
+      5603,
+      9090,
+      9091,
+      9092,
+      3001,
+      3002,
+      3003,
+      8086,
+      8087,
+      8088,
+      5432,
+      5433,
+      5434,
+      3306,
+      3307,
+      3308,
+      27017,
+      27018,
+      27019,
+      7687,
+      7688,
+      7689,
+      2181,
+      2182,
+      2183,
+      4200,
+      4201,
+      4202,
+      50051,
+      50052,
+      50053,
+      50054,
+      50055
+    ],
+    "scan_timeout": 5,
+    "max_concurrent_scans": 100,
+    "network_ranges": [
+      "127.0.0.1/32",
+      "192.168.0.0/16",
+      "10.0.0.0/8",
+      "172.16.0.0/12"
+    ]
+  },
+  "health_check": {
+    "target_hosts": [
+      "localhost",
+      "127.0.0.1"
+    ],
+    "timeout": 3,
+    "max_concurrent": 20,
+    "standard_endpoints": [
+      "/health",
+      "/status",
+      "/ping",
+      "/ready",
+      "/live",
+      "/alive",
+      "/api/health",
+      "/api/v1/health",
+      "/api/status",
+      "/api/v1/status",
+      "/metrics",
+      "/api/metrics",
+      "/api/v1/metrics",
+      "/docs",
+      "/swagger",
+      "/api/docs",
+      "/api/v1/docs",
+      "/openapi.json",
+      "/api/openapi.json",
+      "/"
+    ],
+    "ai_specific_endpoints": {
+      "openai": [
+        "/v1/models",
+        "/v1/models/{model_name}",
+        "/v1/models/{model_name}/metadata"
+      ],
+      "anthropic": [
+        "/v1/messages",
+        "/v1/complete",
+        "/v1/claude"
+      ],
+      "huggingface": [
+        "/models",
+        "/api/models",
+        "/inference",
+        "/feature-extraction"
+      ],
+      "cohere": [
+        "/v1/generate",
+        "/v1/classify",
+        "/v1/embed"
+      ],
+      "replicate": [
+        "/v1/predictions",
+        "/v1/models"
+      ],
+      "stability": [
+        "/v1/generation/text-to-image",
+        "/v1/generation/image-to-image"
+      ],
+      "elevenlabs": [
+        "/v1/text-to-speech",
+        "/v1/voices"
+      ]
+    },
+    "ai_health_endpoints": {
+      "tensorflow_serving": [
+        "/v1/models",
+        "/v1/models/{model_name}",
+        "/v1/models/{model_name}/metadata"
+      ],
+      "mlflow": [
+        "/api/2.0/mlflow/experiments/list",
+        "/api/2.0/mlflow/registered-models/list",
+        "/health"
+      ],
+      "triton": [
+        "/v2/health/ready",
+        "/v2/health/live",
+        "/v2/models"
+      ],
+      "gradio": [
+        "/health",
+        "/api/health",
+        "/"
+      ],
+      "streamlit": [
+        "/healthz",
+        "/_stcore/health",
+        "/"
+      ],
+      "fastapi": [
+        "/health",
+        "/docs",
+        "/openapi.json"
+      ],
+      "flask": [
+        "/health",
+        "/status",
+        "/"
+      ],
+      "jupyter": [
+        "/api",
+        "/api/status",
+        "/"
+      ],
+      "tensorboard": [
+        "/health",
+        "/data/logdir",
+        "/"
+      ],
+      "celery_flower": [
+        "/health",
+        "/api/health",
+        "/"
+      ],
+      "ray_dashboard": [
+        "/-/healthz",
+        "/api/serve/deployments",
+        "/"
+      ],
+      "dask_dashboard": [
+        "/health",
+        "/api/status",
+        "/"
+      ],
+      "prometheus": [
+        "/-/healthy",
+        "/api/v1/query",
+        "/"
+      ],
+      "grafana": [
+        "/api/health",
+        "/api/status",
+        "/"
+      ],
+      "elasticsearch": [
+        "/_cluster/health",
+        "/_nodes/stats",
+        "/"
+      ],
+      "kibana": [
+        "/api/status",
+        "/api/health",
+        "/"
+      ],
+      "redis": [
+        "/ping",
+        "/info",
+        "/"
+      ],
+      "rabbitmq": [
+        "/api/overview",
+        "/api/healthchecks/node",
+        "/"
+      ],
+      "kafka": [
+        "/health",
+        "/metrics",
+        "/"
+      ],
+      "mongodb": [
+        "/",
+        "/admin",
+        "/"
+      ],
+      "postgresql": [
+        "/",
+        "/health",
+        "/"
+      ],
+      "mysql": [
+        "/",
+        "/health",
+        "/"
+      ],
+      "neo4j": [
+        "/",
+        "/db/data/",
+        "/"
+      ],
+      "new_ai_provider": [
+        "/health",
+        "/api/health",
+        "/status",
+        "/metrics"
+      ],
+      "another_ai_provider": [
+        "/health",
+        "/api/health",
+        "/status",
+        "/metrics",
+        "/api/v1/health"
+      ],
+      "test_ai_provider": [
+        "/health",
+        "/api/health",
+        "/status",
+        "/metrics"
+      ]
+    }
+  },
+  "service_paths": {
+    "service_paths": [
+      "/Users/mannatsaini/Desktop/Code/elimentaryservices",
+      "/opt/ai-services",
+      "/usr/local/ai",
+      "/var/lib/ai-models",
+      "/home/user/ai-projects",
+      "/app/ai-services",
+      "/data/models",
+      "/var/log",
+      "/var/log/nginx",
+      "/var/log/apache2",
+      "/var/log/httpd",
+      "/var/log/application",
+      "/var/log/ai-services",
+      "/var/log/ml-services",
+      "/opt/logs",
+      "/usr/local/logs",
+      "/app/logs",
+      "/data/logs",
+      "/tmp/logs"
+    ],
+    "model_file_patterns": [
+      "*.pkl",
+      "*.joblib",
+      "*.h5",
+      "*.pb",
+      "*.onnx",
+      "*.pt",
+      "*.pth",
+      "*.bin",
+      "*.safetensors",
+      "*.json",
+      "*.yaml",
+      "*.yml",
+      "config.json",
+      "model.json",
+      "tokenizer.json",
+      "pytorch_model.bin",
+      "tf_model.h5",
+      "model.onnx",
+      "model.pkl",
+      "requirements.txt",
+      "Dockerfile",
+      "docker-compose.yml",
+      "*.log",
+      "*.log.*",
+      "*.log.gz",
+      "*.log.bz2",
+      "*.log.xz",
+      "access.log",
+      "access.log.*",
+      "error.log",
+      "error.log.*",
+      "application.log",
+      "application.log.*",
+      "ai.log",
+      "ai.log.*",
+      "ml.log",
+      "ml.log.*",
+      "api.log",
+      "api.log.*",
+      "openai.log",
+      "anthropic.log",
+      "huggingface.log",
+      "langchain.log",
+      "langfuse.log",
+      "n8n.log",
+      "zapier.log"
+    ],
+    "config_file_patterns": [
+      "config.json",
+      "config.yaml",
+      "config.yml",
+      ".env",
+      "settings.py",
+      "settings.json",
+      "app.yml",
+      "service.yaml",
+      "model_config.json",
+      "inference_config.yaml"
+    ],
+    "framework_indicators": {
+      "tensorflow": [
+        "tensorflow",
+        "tf",
+        "keras",
+        "saved_model.pb",
+        "checkpoint",
+        "tf_model.h5",
+        "model.tf",
+        ".pb",
+        "tensorboard"
+      ],
+      "pytorch": [
+        "torch",
+        "pytorch",
+        ".pth",
+        ".pt",
+        "pytorch_model.bin",
+        "model.pth",
+        "checkpoint.pth",
+        "state_dict"
+      ],
+      "huggingface": [
+        "transformers",
+        "tokenizer.json",
+        "config.json",
+        "pytorch_model.bin",
+        "tf_model.h5",
+        "model.onnx",
+        "huggingface",
+        "hf"
+      ],
+      "scikit-learn": [
+        "sklearn",
+        "scikit-learn",
+        ".pkl",
+        ".joblib",
+        "model.pkl",
+        "scaler.pkl",
+        "vectorizer.pkl"
+      ],
+      "xgboost": [
+        "xgboost",
+        "xgb",
+        ".xgb",
+        "model.xgb",
+        "xgboost_model"
+      ],
+      "lightgbm": [
+        "lightgbm",
+        "lgb",
+        ".lgb",
+        "model.lgb",
+        "lightgbm_model"
+      ],
+      "onnx": [
+        "onnx",
+        ".onnx",
+        "model.onnx",
+        "onnxruntime"
+      ],
+      "mlflow": [
+        "mlflow",
+        "MLmodel",
+        "mlruns",
+        "mlflow.yml",
+        "model.pkl",
+        "conda.yaml",
+        "python_env.yaml"
+      ],
+      "fastapi": [
+        "fastapi",
+        "uvicorn",
+        "main.py",
+        "app.py",
+        "api.py",
+        "requirements.txt",
+        "Dockerfile"
+      ],
+      "flask": [
+        "flask",
+        "app.py",
+        "run.py",
+        "wsgi.py",
+        "requirements.txt"
+      ],
+      "django": [
+        "django",
+        "manage.py",
+        "settings.py",
+        "wsgi.py",
+        "asgi.py"
+      ],
+      "gradio": [
+        "gradio",
+        "gr",
+        "demo.py",
+        "app.py",
+        "interface.py"
+      ],
+      "streamlit": [
+        "streamlit",
+        "st",
+        "streamlit_app.py",
+        "app.py"
+      ]
+    },
+    "service_discovery_paths": {
+      "docker_containers": [
+        "/var/lib/docker/containers",
+        "/var/lib/docker/volumes"
+      ],
+      "systemd_services": [
+        "/etc/systemd/system",
+        "/lib/systemd/system",
+        "/usr/lib/systemd/system"
+      ],
+      "python_environments": [
+        "/opt/conda/envs",
+        "/usr/local/anaconda3/envs",
+        "/home/*/anaconda3/envs",
+        "/home/*/.conda/envs",
+        "/usr/local/virtualenvs",
+        "/home/*/venv",
+        "/home/*/.virtualenv"
+      ],
+      "application_dirs": [
+        "/opt",
+        "/usr/local/bin",
+        "/usr/local/lib",
+        "/var/www",
+        "/srv",
+        "/home/*/projects",
+        "/home/*/workspace"
+      ]
+    },
+    "max_depth": 5,
+    "follow_symlinks": true,
+    "scan_hidden_dirs": true,
+    "max_file_size_mb": 100,
+    "exclude_patterns": [
+      "*.tmp",
+      "*.cache",
+      "node_modules/*",
+      ".git/*",
+      "__pycache__/*",
+      "*.pyc",
+      ".DS_Store",
+      "Thumbs.db",
+      "*.swp",
+      "*.swo",
+      "*.bak",
+      "*.backup",
+      "*.pid",
+      "*.lock",
+      "*.socket"
+    ],
+    "timeout_seconds": 60,
+    "max_concurrent_scans": 10,
+    "enable_content_analysis": true
+  },
+  "scan_interval": 300,
+  "scanner_timeout": 30,
+  "max_retries": 3,
+  "retry_delay": 5
+}

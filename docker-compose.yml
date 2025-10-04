@@ -1,0 +1,224 @@
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6
+    container_name: aadc-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: ai_agent_discovery
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_logs:/var/log/mongodb
+    networks:
+      - aadc-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # Redis Cache (Required for Celery)
+  redis:
+    image: redis:7-alpine
+    container_name: aadc-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass redis_password
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "redis_password", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - aadc-network
+    restart: unless-stopped
+
+  #Celery worker 
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+      args:
+        - BUILD_ENV=production
+    container_name: aadc-celery-worker
+    command: python celery_worker.py
+    environment:
+      # Database Configuration
+      DATABASE_URL: mongodb://admin:password@mongodb:27017/ai_agent_discovery?authSource=admin&ssl=false
+      MONGODB_DATABASE: ai_agent_discovery
+      MONGODB_COLLECTION_AGENTS: agents
+      MONGODB_COLLECTION_MODELS: models
+      MONGODB_COLLECTION_DISCOVERY_SESSIONS: discovery_sessions
+      MONGODB_COLLECTION_DETECTION_PATTERNS: detection_patterns
+      MONGODB_COLLECTION_SYSTEM_CONFIG: system_config
+      MONGODB_COLLECTION_AUDIT_LOG: audit_log
+      MONGODB_COLLECTION_SCAN_EXECUTION_LOGS: scan_execution_logs
+      MONGODB_COLLECTION_MONITORING: monitoring_data
+      MONGODB_COLLECTION_WORKERS: workers
+      
+      # Redis Configuration
+      REDIS_URL: redis://:redis_password@redis:6379/0
+      
+      # API Configuration
+      API_PREFIX: /api/v1
+      LOG_LEVEL: INFO
+            
+      # Application Settings
+      DEBUG: false
+      ENVIRONMENT: production
+      
+      # Celery Configuration
+      CELERY_WORKER_POOL: prefork
+      CELERY_WORKER_CONCURRENCY: 4
+      
+      # LLM Configuration (optional - comment out if not using)
+      LLM_ENABLED: "true"
+      LLM_PROVIDER: "openai"
+      LLM_MODEL: "gpt-3.5-turbo"
+      OPENAI_API_KEY: ""
+    volumes:
+      - celery_logs:/app/logs
+      - /labs/home:/labs/home:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import celery; from app.core.celery_app import celery_app; celery_app.control.inspect().stats()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - aadc-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+  # Celery Beat Scheduler Service
+  celery-beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: production
+      args:
+        - BUILD_ENV=production
+    container_name: aadc-celery-beat
+    command: python celery_beat.py
+    environment:
+      # Database Configuration
+      DATABASE_URL: mongodb://admin:password@mongodb:27017/ai_agent_discovery?authSource=admin&ssl=false
+      MONGODB_DATABASE: ai_agent_discovery
+      MONGODB_COLLECTION_AGENTS: agents
+      MONGODB_COLLECTION_MODELS: models
+      MONGODB_COLLECTION_DISCOVERY_SESSIONS: discovery_sessions
+      MONGODB_COLLECTION_DETECTION_PATTERNS: detection_patterns
+      MONGODB_COLLECTION_SYSTEM_CONFIG: system_config
+      MONGODB_COLLECTION_AUDIT_LOG: audit_log
+      MONGODB_COLLECTION_SCAN_EXECUTION_LOGS: scan_execution_logs
+      MONGODB_COLLECTION_MONITORING: monitoring_data
+      MONGODB_COLLECTION_WORKERS: workers
+      
+      # Redis Configuration
+      REDIS_URL: redis://:redis_password@redis:6379/0
+      
+      # API Configuration
+      API_PREFIX: /api/v1
+      LOG_LEVEL: INFO
+            
+      # Application Settings
+      DEBUG: false
+      ENVIRONMENT: production
+    volumes:
+      - celery_beat_logs:/app/logs
+      - celery_beat_schedule:/tmp/celerybeat-schedule
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; exit(0 if os.path.exists('/tmp/celerybeat-schedule') else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - aadc-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.25'
+
+  # Celery Flower Monitoring Service
+  celery-flower:
+    image: mher/flower:2.0.1
+    container_name: aadc-celery-flower
+    command: sh -lc "python -m flower --broker=$REDIS_URL"
+    environment:
+      # Redis Configuration
+      REDIS_URL: redis://:redis_password@redis:6379/0
+      
+      # Flower Configuration
+      FLOWER_PORT: 5555
+      FLOWER_BASIC_AUTH: admin:flower_password
+    ports:
+      - "5555:5555"
+    volumes:
+      - celery_flower_logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - aadc-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.1'
+
+
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_logs:
+    driver: local
+  redis_data:
+    driver: local
+  backend_logs:
+    driver: local
+  celery_logs:
+    driver: local
+  celery_beat_logs:
+    driver: local
+  celery_beat_schedule:
+    driver: local
+  celery_flower_logs:
+    driver: local
+  nginx_logs:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  aadc-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
