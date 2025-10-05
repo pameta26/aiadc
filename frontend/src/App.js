@@ -10,6 +10,7 @@ import AgentDetail from './pages/AgentDetail';
 import ModelDetail from './pages/ModelDetail';
 import Monitoring from './pages/Monitoring';
 import Configuration from './pages/Configuration';
+import ResponsibleAI from './pages/ResponsibleAI';
 import { PollingProvider } from './contexts/PollingContext';
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
             <Route path="/vulnerabilities" element={<Vulnerabilities />} />
             <Route path="/monitoring" element={<Monitoring />} />
             <Route path="/configuration" element={<Configuration />} />
+            <Route path="/responsible-ai" element={<ResponsibleAI />} />
           </Routes>
         </Layout>
       </Box>

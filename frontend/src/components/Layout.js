@@ -27,6 +27,7 @@ import {
   Tune as ConfigIcon,
   PlayArrow as PlayIcon,
   Security as VulnerabilitiesIcon,
+  VerifiedUser as ResponsibleAIIcon,
 } from '@mui/icons-material'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useApi } from '../services/api'
@@ -39,6 +40,7 @@ const menuItems = [
   { text: 'Agents', icon: <AgentsIcon />, path: '/agents' },
   { text: 'Models', icon: <ModelsIcon />, path: '/models' },
   { text: 'Vulnerabilities', icon: <VulnerabilitiesIcon />, path: '/vulnerabilities' },
+  { text: 'Responsible AI', icon: <ResponsibleAIIcon />, path: '/responsible-ai' },
   { text: 'Monitoring', icon: <MonitoringIcon />, path: '/monitoring' },
   { text: 'Configuration', icon: <ConfigIcon />, path: '/configuration' },
 ]
